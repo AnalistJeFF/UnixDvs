@@ -1,0 +1,21 @@
+
+root@sunprod1 # pkginfo | grep Qlogic
+system      SUNWqlc                          Qlogic ISP 2200/2202 Fibre Channel Device Driver
+system      SUNWqlcx                         Qlogic ISP 2200/2202 Fibre Channel Device Driver (64 bit)
+root@sunprod1 #
+
+root@sunprod1 # modinfo | grep -i qlc
+ 48 7845e000  cd574 153   1  qlc (SunFC Qlogic FCA v20070212-2.19)
+root@sunprod1 #
+
+root@sunprod1 # prtdiag | grep qlc
+/N0/IB6/P1  PCI   25   A    7    66   66  1,0  ok    SUNW,qlc-pci1077,2300.1077.106.1+ 0x106
+/N0/IB8/P1  PCI   29   A    7    66   66  1,0  ok    SUNW,qlc-pci1077,2300.1077.106.1+ 0x106
+root@sunprod1 #
+
+
+Analista Carlos
+F.: (11) 3809-6000
+http://www.asystems.com.br/
+
+Valeria Mitsuko Yshioka 90025006 261126295 SP 

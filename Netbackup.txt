@@ -1,0 +1,51 @@
+Hands-on Netbackup
+
+Instalação e configuração da ferramenta NetBackup 6, 7, 7.5; 
+
+Administração do ambiente de backup, scheduler, Politicas e ciclos de vida das policies, Volume pools, Volume Groups, Puredisk, etc;
+
+Suporte e implantação dos processos de backup nos ambientes IBBA, Infra, configuração backup oracle rman, backup servidores (Unix, Windows e Linux);
+
+Configuração de Master, Midia e Clients (Windows, Unix);
+
+Definição das estratégias de backup para os diferentes tipos de clients
+
+Configuração dos diferentes tipos de storage devices para backupear os dados de um jeito mais eficaz, que ajude no restore de dados de missão critica quando requerido
+
+Configuração e troubleshooting VmWare backups
+
+Implementação de backup na rede SAN
+
+Configuração de diferentes tipos de Robôs
+
+Manuseio de Libraries e fitas, LTO 3, LTO 4, LTO 5.
+
+Configuração de Storage Units e Volume Pools
+
+Multi-streaming and Multiplexing.
+
+Mensurar a volumetria de backup mensal para aquisição de fitas;
+
+Verificar a consistência do catalogo
+
+Tunning de Backups lentos
+
+Manter o ambiente atualizado com as ultimas versões de software e hardware fornecidas pelos fabricantes.
+
+Solucionar problemas relacionados aos backups, troubleshooting nas policies com erros/problemas;
+
+Restaurar backups em área de disco.
+
+
+* A certiificação que tenho se não me falha a memória é a Sales Symantec, é a primeira certificação tirada...
+
+
+
+Cursos:
+
+Administration of Symantec NetBackup 6.0/7.0 for Unix
+Administration of Symantec NetBackup 6.0/7.0 for Windows
+Administration of Symantec Backup Exec 2010 for Windows
+Certificação Linux Junior Level Administrator – (LPIC-1);
+Certificação Linux Intermediate Level Administrator – (LPIC-2);
+Certificação RedHat Certified System Administrator – (RHCSA);

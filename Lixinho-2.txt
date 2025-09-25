@@ -1,0 +1,39 @@
+luxadm -e port
+prtconf -vp | grep -i wwn
+
+
+  491  x
+  4
+  493  luxadm probe
+  494  scli -i|egrep "Node Name|Port Name"
+  
+  496  prtpicl -v | grep wwn
+
+ modinfo | grep SunFC >> WWns.txt
+
+7,9,10, 15
+
+luxadm -e port >> WWns-unix02.txt
+prtconf -vp|grep -i wwn >> WWns-unix02.txt
+luxadm probe >> WWns-unix02.txt
+modinfo | grep SunFC >> WWns-unix02.txt
+
+
+
+#!/bin/sh
+
+for i in `cfgadm |grep fc-fabric|awk '{print $1}'`;
+
+do
+
+dev="`cfgadm -lv $i|grep devices |awk ‘{print $NF}’`" wwn= \
+“`luxadm -e dump_map $dev |grep ‘Host Bus’|awk ‘{print $4}’`”
+
+echo “$i: $wwn” done
+
+
+Discos novos storage
+
+ 498  format /dev/vx/rdmp/emc_clariion0_357s2
+  499  vxdisk init emc_clariion0_357
+  500  vxdisk list |more

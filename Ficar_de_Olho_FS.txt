@@ -1,0 +1,11 @@
+84  84%    /pcs07
+84  84%    /frontend
+86  88%    /prod_vob
+96  96%    /techops_sw
+67  84%    /techops_sw/linha9
+90  90%    /iden/dc
+84  84%    /iden/ifam
+71  95%    /mag
+
+
+while true; do echo; df -kh /var; sleep 4; echo; echo; echo; df -kh /pcs07; df -kh /frontend; df -kh /prod_vob; df -kh /techops_sw; df -kh /techops_sw/linha9; df -kh /iden/dc; df -kh /iden/ifam; df -kh /mag; sleep 5; clear; done

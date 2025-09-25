@@ -1,0 +1,142 @@
+SCAN NEW DISKS
+                
+                cfgadm –c configure c4
+                cfgadm –c configure c5
+
+                devfsadm –C
+                devfsadm –v –c disk
+
+                                syminq
+
+SPARE                                 
+/dev/vx/rdmp/emc0_03b9s2            M(4)   EMC       SYMMETRIX    5671 41003B9000   35354880
+
+                ADICIONADOS
+/dev/vx/rdmp/emc0_011ds2            M(8)   EMC       SYMMETRIX    5671 410011D000   70709760
+/dev/vx/rdmp/emc0_0096s2            M(8)   EMC       SYMMETRIX    5671 4100096000   70709760
+/dev/vx/rdmp/emc0_0143s2            M(12)  EMC       SYMMETRIX    5671 4100143000  106064640
+/dev/vx/rdmp/emc0_0223s2            M(12)  EMC       SYMMETRIX    5671 4100223000  106064640
+
+CREATE LABEL DISK
+
+                Para cada execução, escolher as opções “label” e responde “y”, “verify” e depois “quit”
+
+                format /dev/vx/rdmp/emc0_03b9s2
+                format /dev/vx/rdmp/emc0_011ds2            
+                format /dev/vx/rdmp/emc0_0096s2            
+                format /dev/vx/rdmp/emc0_0143s2            
+                format /dev/vx/rdmp/emc0_0223s2            
+
+VXVM INITIALIZE DISK (define private and public areas)
+
+vxdisk init emc0_03b9
+vxdisk init emc0_011d    
+vxdisk init emc0_0096    
+vxdisk init emc0_0143    
+vxdisk init emc0_0223    
+
+ADD DISKS TO DISKGROUP
+
+                vxdisk –g pcsrptdg list | sort +2 (get disk names in order)
+
+                vxdg –g pcsrptdg adddisk pcsrptdg74=emc0_011d    
+                vxdg –g pcsrptdg adddisk pcsrptdg75=emc0_0096    
+                vxdg –g pcsrptdg adddisk pcsrptdg76= emc0_0143    
+vxdg –g pcsrptdg adddisk pcsrptdg77= emc0_0223    
+
+vxprint –g pcsrptdg | grep ^dm | tail -4
+dm pcsrptdg74   emc0_011d    -        141346048 -       -        -       -
+dm pcsrptdg75   emc0_0096    -        141346048 -       -        -       -
+dm pcsrptdg76   emc0_0143    -        212055808 -       -        -       -
+dm pcsrptdg77   emc0_0223    -        212055808 -       -        -       -
+
+                VOLUME AND FILE SYSTEM GROWTH
+
+                                vxresize -F vxfs -g pcsrptdg -x datafile11 +141346048b pcsrptdg74
+vxresize -F vxfs -g pcsrptdg -x datafile13 +141346048b pcsrptdg75
+vxresize -F vxfs -g pcsrptdg -x datafile18 +212055808b pcsrptdg76
+vxresize -F vxfs -g pcsrptdg -x datafile19 +212055808b pcsrptdg77
+
+df -k | egrep 'pcs11|pcs13|pcs18|pcs19'
+/dev/vx/dsk/pcsrptdg/datafile11 133405312 54256960 78530016    41%    /pcs11
+/dev/vx/dsk/pcsrptdg/datafile13 132356736 50042120 81671544    38%    /pcs13
+/dev/vx/dsk/pcsrptdg/datafile18 123853696 15047696 107955960    13%    /pcs18
+/dev/vx/dsk/pcsrptdg/datafile19 123853696 13315896 109674232    11%    /pcs19
+
+SUNPROD’s
+
+Foi executado o mesmo passo a passo utilizando os dados abaixo
+
+Controladoras
+c1 e c8
+
+Discos SO
+ADICIONADOS
+/dev/vx/rdmp/EMC0_220s2             M(12)  EMC       SYMMETRIX    5671 4100127000  106064640
+/dev/vx/rdmp/EMC0_221s2             M(8)   EMC       SYMMETRIX    5671 410008E000   70709760
+/dev/vx/rdmp/EMC0_222s2             M(12)  EMC       SYMMETRIX    5671 4100137000  106064640
+/dev/vx/rdmp/EMC0_223s2             M(8)   EMC       SYMMETRIX    5671 4100085000   70709760
+
+SPARE                                              
+/dev/vx/rdmp/EMC0_224s2             M(4)   EMC       SYMMETRIX    5671 41003AB000   35354880
+
+                Discos VxVM DBDG
+
+vxprint -g dbdg | grep ^dm | tail -4
+dm oracled96    EMC0_220     -        212119296 -       -        -       -
+dm oracled97    EMC0_221     -        141409536 -       -        -       -
+dm oracled98    EMC0_222     -        212119296 -       -        -       -
+dm oracled99    EMC0_223     -        141409536 -       -        -       -
+
+                File Systems no final
+
+                                df -k | egrep 'pcs11|pcs13|pcs18|pcs19'
+/dev/vx/dsk/dbdg/pcs11 132568192 54260464 77696024    42%    /pcs11
+/dev/vx/dsk/dbdg/pcs13 132568192 50070385 77341763    40%    /pcs13
+/dev/vx/dsk/dbdg/pcs18 123734976 10456911 106198190     9%    /pcs18
+/dev/vx/dsk/dbdg/pcs19 123734976 10250148 106392095     9%    /pcs19
+
+
+
+---------------------------------------------------------------------------------------------------------
+
+
+
+root@sunprod1 # vxprint -g dbdg | grep ^dm | tail -4
+dm oracled97    EMC0_221     -        141409536 -       -        -       -
+dm oracled98    EMC0_222     -        212119296 -       -        -       -
+dm oracled99    EMC0_223     -        141409536 -       -        -       -
+dm oracled100   EMC0_224     -        70703616 -        -        -       -
+
+
+root@sunprod1 # df -k /pcs28
+Filesystem            kbytes    used   avail capacity  Mounted on
+/dev/vx/dsk/dbdg/pcs28
+                     125829120 98420475 25696427    80%    /pcs28
+
+
+root@sunprod1 # vxprint -g dbdg | grep pcs28
+v  pcs28        fsgen        ENABLED  251658240 -       ACTIVE   -       -
+pl pcs28-01     pcs28        ENABLED  251658240 -       ACTIVE   -       -
+sd oracled69-01 pcs28-01     ENABLED  70703616 0        -        -       -
+sd oracled70-01 pcs28-01     ENABLED  70703616 70703616 -        -       -
+sd oracled71-01 pcs28-01     ENABLED  70703616 141407232 -       -       -
+sd oracled72-01 pcs28-01     ENABLED  39547392 212110848 -       -       -
+
+
+root@sunprod1 # vxresize -F vxfs -g dbdg -x pcs28 +70703616b oracled100
+
+
+
+root@sunprod1 # df -k /pcs28
+Filesystem            kbytes    used   avail capacity  Mounted on
+/dev/vx/dsk/dbdg/pcs28
+                     161180928 98522870 58742751    63%    /pcs28
+root@sunprod1 # vxprint -g dbdg | grep pcs28
+v  pcs28        fsgen        ENABLED  322361856 -       ACTIVE   -       -
+pl pcs28-01     pcs28        ENABLED  322361856 -       ACTIVE   -       -
+sd oracled69-01 pcs28-01     ENABLED  70703616 0        -        -       -
+sd oracled70-01 pcs28-01     ENABLED  70703616 70703616 -        -       -
+sd oracled71-01 pcs28-01     ENABLED  70703616 141407232 -       -       -
+sd oracled72-01 pcs28-01     ENABLED  39547392 212110848 -       -       -
+sd oracled100-01 pcs28-01    ENABLED  70703616 251658240 -       -       -

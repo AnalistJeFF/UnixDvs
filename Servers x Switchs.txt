@@ -1,0 +1,20 @@
+- IP de cada placa conectada
+- Quais switchs que estão conectadas as placas (perguntar ao time de redes)
+- Nomes lógicos e associações para cada server/serviço
+
+
+sunprod1/pscdb001 - ce5 10.114.159.161, ce5:1 10.114.159.160
+sunprod2/pscap003 - ce2 10.114.159.162, ce2:2 10.114.159.165, ce2:3 10.114.159.159
+sundev1/linuximg - ge0 10.114.159.12, ge0:1 10.114.159.13
+zbr05unix02/report1/itsdb002 - eri0 192.168.1.51, ge0 10.114.159.18, ge0:1 10.114.159.11, ge1: 10.114.159.14
+jagux002 - 10.114.90.46
+Mastersaf - 10.114.90.75
+archdb1 - bond0 10.114.128.82, bond0:1 10.114.128.74
+          LAN0     - ZBR05-SW-CR-1 port 6/19 - 1000Mbps FULL
+          LAN1     - ZBR05-SW-CR-2 port 5/22 - 1000Mbps FULL
+          console  - ZBR05-SW-CR-1 port 5/19 -  100Mbps FULL
+
+
+
+
+
